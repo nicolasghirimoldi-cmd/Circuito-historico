@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Ezequiel Martínez Estrada — San José de la Esquina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #fdf6e3;
+    --bg2:       #fff9ee;
+    --ink:       #1a1005;
+    --ink2:      #3d2e10;
+    --gold:      #b8860b;
+    --gold-lt:   #d4a017;
+    --rule:      #c9a84c;
+    --muted:     #6b5530;
+    --accent:    #7a3b0a;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 0 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    width: 100%;
+    background: var(--ink);
+    text-align: center;
+    padding: 20px 24px 18px;
+  }
+  .circuit-label {
+    font-family: 'Lora', serif;
+    font-size: 10px;
+    letter-spacing: .38em;
+    text-transform: uppercase;
+    color: var(--rule);
+    margin-bottom: 4px;
+  }
+  .stop-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #fff;
+    opacity: .55;
+  }
+
+  /* ── REGLA ── */
+  .rule {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .rule-line { flex: 1; height: 3px; background: var(--gold); }
+  .rule-diamond {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    margin: 0 6px;
+    flex-shrink: 0;
+  }
+
+  /* ── NOMBRE ── */
+  .name-block {
+    text-align: center;
+    padding: 24px 24px 0;
+  }
+  .name-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 8vw, 40px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.05;
+  }
+  .name-dates {
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    letter-spacing: .18em;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .birth-note {
+    display: inline-block;
+    margin-top: 8px;
+    background: var(--gold);
+    color: #fff;
+    font-family: 'Lora', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+  }
+
+  /* ── VIDEO ── */
+  .video-section {
+    margin: 22px auto 0;
+    width: min(280px, 82vw);
+  }
+
+  .video-frame {
+    position: relative;
+    border: 4px solid var(--gold);
+    outline: 1px solid var(--ink);
+    outline-offset: 3px;
+    background: #000;
+    line-height: 0;
+  }
+
+  .video-frame video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    display: block;
+    /* SIN filtros para máxima legibilidad */
+  }
+
+  /* overlay play */
+  .play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.38);
+    cursor: pointer;
+    transition: opacity .25s;
+    z-index: 3;
+  }
+  .play-overlay.hidden { opacity: 0; pointer-events: none; }
+
+  .play-circle {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 16px rgba(0,0,0,.45);
+    transition: transform .2s;
+  }
+  .play-overlay:active .play-circle { transform: scale(.93); }
+  .play-circle svg { fill: #fff; margin-left: 5px; }
+
+  .video-caption {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* ── CITA ── */
+  .quote-block {
+    margin: 26px 20px 0;
+    max-width: 420px;
+    width: calc(100% - 40px);
+    border-left: 4px solid var(--gold);
+    padding: 14px 18px;
+    background: var(--bg2);
+  }
+  .quote-text {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(15px, 4.2vw, 18px);
+    line-height: 1.7;
+    color: var(--ink2);
+  }
+  .quote-attr {
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ── NARRATIVA ── */
+  .narrative {
+    margin: 22px 20px 0;
+    max-width: 420px;
+    width: calc(100% - 40px);
+  }
+  .narrative p {
+    font-size: clamp(14px, 3.8vw, 16px);
+    line-height: 1.85;
+    color: var(--ink2);
+    text-align: justify;
+    hyphens: auto;
+  }
+  .narrative p + p { margin-top: 13px; }
+
+  /* ── EPITAFIO ── */
+  .epitaph {
+    margin: 24px 20px 0;
+    max-width: 420px;
+    width: calc(100% - 40px);
+    text-align: center;
+    background: var(--ink);
+    padding: 20px 22px;
+  }
+  .epitaph-label {
+    font-size: 9px;
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    color: var(--rule);
+    margin-bottom: 12px;
+  }
+  .epitaph-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(14px, 3.8vw, 17px);
+    line-height: 1.9;
+    color: #fff;
+    opacity: .88;
+  }
+
+  /* ── FOOTER ── */
+  .footer-rule {
+    width: 100%;
+    height: 3px;
+    background: var(--gold);
+    margin-top: 30px;
+  }
+  .footer {
+    margin: 16px 24px 0;
+    text-align: center;
+  }
+  .footer-logo {
+    font-size: 10px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .coords {
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--muted);
+    opacity: .6;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header" style="width:100%">
+    <div class="circuit-label">Circuito Histórico · San José de la Esquina</div>
+    <div class="stop-number">Parada III</div>
+  </div>
+  <div class="rule">
+    <div class="rule-line"></div>
+    <div class="rule-diamond"></div>
+    <div class="rule-line"></div>
+  </div>
+
+  <!-- NOMBRE -->
+  <div class="name-block">
+    <div class="name-main">Ezequiel<br>Martínez Estrada</div>
+    <div class="name-dates">1895 — 1964</div><br>
+    <span class="birth-note">Nacido en este pueblo</span>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="video-section">
+    <div class="video-frame">
+      <video id="vid"
+        src="martinez-estrada.mp4"
+        playsinline
+        preload="metadata">
+      </video>
+      <div class="play-overlay" id="playOverlay" onclick="playVideo()">
+        <div class="play-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="video-caption">Tocá para escucharlo hablar</div>
+  </div>
+
+  <!-- CITA -->
+  <div class="quote-block">
+    <p class="quote-text">"La pampa es una forma del infinito, y el hombre que la habita aprende, antes que nada, a ser pequeño."</p>
+    <p class="quote-attr">— Radiografía de la Pampa, 1933</p>
+  </div>
+
+  <!-- NARRATIVA -->
+  <div class="narrative">
+    <p>
+      El mayor intelectual que dio este pueblo al mundo nació aquí
+      el 14 de septiembre de 1895. Poeta, ensayista y pensador,
+      analizó Argentina con una lucidez que sus contemporáneos
+      tardaron décadas en reconocer.
+    </p>
+    <p>
+      Su obra más célebre, <em>Radiografía de la Pampa</em>, nació
+      desde la memoria de esta llanura. Entre sus alumnos se
+      contaron René Favaloro y Ernesto Sábato. Borges y Cortázar
+      lo admiraron. Falleció en Bahía Blanca en 1964.
+    </p>
+  </div>
+
+  <!-- EPITAFIO -->
+  <div class="epitaph">
+    <div class="epitaph-label">Sus últimas palabras</div>
+    <p class="epitaph-text">
+      "Me desperté de repente<br>
+      y me asombré al encontrarme<br>
+      viviendo, sencillamente."
+    </p>
+  </div>
+
+  <div class="footer-rule"></div>
+  <div class="footer">
+    <div class="footer-logo">Municipalidad de San José de la Esquina</div>
+    <div class="coords">33°07′S · 62°01′O · Caseros · Santa Fe</div>
+  </div>
+
+</div>
+
+<script>
+  const vid = document.getElementById('vid');
+  const overlay = document.getElementById('playOverlay');
+
+  function playVideo() {
+    vid.play().catch(() => {});
+    overlay.classList.add('hidden');
+  }
+
+  vid.addEventListener('pause', () => {
+    if (!vid.ended) overlay.classList.remove('hidden');
+  });
+  vid.addEventListener('ended', () => {
+    overlay.classList.remove('hidden');
+    vid.currentTime = 0;
+  });
+</script>
+</body>
+</html>
